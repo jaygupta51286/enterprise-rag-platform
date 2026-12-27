@@ -22,6 +22,20 @@ React + TypeScript UI
 
 The platform is local-first and vendor-neutral. Every retrieval request is scoped by the authenticated user's tenant and collection permissions before vector search. Answers must cite source chunks; when evidence is insufficient, the system refuses to guess.
 
+## Phase 1 status
+
+Phase 1 is complete locally and committed. It establishes the secure engineering foundation before adding persistent infrastructure.
+
+- Versioned FastAPI API with live/readiness health endpoints
+- Centralized environment configuration and restrictive CORS defaults
+- Collection-scope enforcement before ingestion and search
+- Typed domain models and application service boundaries
+- Locked dependency ranges and Ruff quality checks
+- GitHub Actions CI for backend and frontend builds
+- Local Docker Compose topology for API, UI, PostgreSQL, Qdrant and MinIO
+
+The current retrieval implementation is intentionally an adapter seam for Phase 4. It is not presented as production-grade vector retrieval yet.
+
 ## Planned capabilities
 
 - PDF, DOCX, Markdown, HTML and text ingestion
@@ -31,6 +45,16 @@ The platform is local-first and vendor-neutral. Every retrieval request is scope
 - Collection-level RBAC and document-level ACL hooks
 - Audit events, ingestion status, feedback and health endpoints
 - OpenAPI API, Docker Compose deployment, and local Ollama support
+
+## Phase roadmap
+
+1. **Foundation** — security defaults, code quality, CI, health checks and reliable local startup. *(complete)*
+2. **Identity** — Keycloak OIDC, tenants, RBAC, audit events and document ACLs.
+3. **Ingestion** — MinIO uploads, Celery workers, parsers, OCR, retries and document versions.
+4. **Retrieval** — Qdrant embeddings, semantic chunking, hybrid search and reranking.
+5. **Answering** — LangGraph orchestration, citations, guardrails and streaming responses.
+6. **Console** — collection administration, uploads, chat history, source previews and feedback.
+7. **Operations** — evaluation datasets, OpenTelemetry, Prometheus, Grafana and Kubernetes deployment.
 
 ## Quick start
 
