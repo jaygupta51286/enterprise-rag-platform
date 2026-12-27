@@ -3,6 +3,9 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from src.api.v1.router import router
 from src.core.config import settings
+from uuid import UUID
+
+COLLECTIONS = {UUID("00000000-0000-0000-0000-000000000001")}
 
 app = FastAPI(title=settings.app_name, version=settings.version, docs_url="/api/docs" if settings.docs_enabled else None, redoc_url=None)
 app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins, allow_credentials=False, allow_methods=["GET", "POST"], allow_headers=["Content-Type", "X-User-Collections"])
