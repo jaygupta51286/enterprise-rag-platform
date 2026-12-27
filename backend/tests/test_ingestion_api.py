@@ -1,6 +1,5 @@
 from uuid import UUID
 from src.api.v1.router import ingestion, rag, worker
-from src.domain.models import DocumentCreate
 from src.security.principal import Principal
 
 COLLECTION = UUID("00000000-0000-0000-0000-000000000001")
