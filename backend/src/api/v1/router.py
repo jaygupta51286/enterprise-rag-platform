@@ -7,7 +7,8 @@ from src.security.dependencies import PrincipalDependency
 from src.security.policy import require_collection_access
 from src.ingestion.service import IngestionService
 from src.ingestion.models import IngestionJob
-router=APIRouter(); rag=RagService(); ingestion=IngestionService(); ENGINEERING=UUID('00000000-0000-0000-0000-000000000001')
+from src.retrieval.service import RetrievalService
+router=APIRouter(); rag=RagService(); ingestion=IngestionService(); retrieval=RetrievalService(); ENGINEERING=UUID('00000000-0000-0000-0000-000000000001')
 @router.get('/collections',response_model=list[CollectionRead])
 def collections(principal: PrincipalDependency):
     return [CollectionRead(id=ENGINEERING,name='Engineering',description='Platform knowledge',document_count=sum(d['collection_id']==ENGINEERING for d in rag.documents.values()))] if ENGINEERING in principal.collection_ids else []
