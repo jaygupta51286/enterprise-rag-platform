@@ -6,6 +6,7 @@ from src.api.v1.router import router
 from src.core.config import settings
 from src.observability.request_context import RequestContextMiddleware
 from src.observability.metrics import metrics_response
+from src.persistence.database import database_ready
 from uuid import UUID
 
 COLLECTIONS = {UUID("00000000-0000-0000-0000-000000000001")}
@@ -44,4 +45,8 @@ def metrics():
 
 @app.get("/health/ready", tags=["system"])
 def readiness():
-    return {"status": "ok", "checks": {"api": "ok"}}
+    database = database_ready()
+    return {
+        "status": "ok" if database else "degraded",
+        "checks": {"api": "ok", "database": "ok" if database else "unavailable"},
+    }
