@@ -12,6 +12,8 @@ class Settings(BaseSettings):
     auth_mode: str = "development"
     oidc_issuer_url: str = "http://localhost:8080/realms/atlas"
     oidc_audience: str = "atlas-api"
+    qdrant_url: str = "http://localhost:6333"
+    qdrant_collection: str = "atlas_chunks"
     model_config = SettingsConfigDict(env_file=".env", extra="ignore", case_sensitive=False)
 
     @field_validator("cors_origins", mode="before")
