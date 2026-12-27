@@ -4,6 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from src.api.v1.router import router
 from src.core.config import settings
+from src.observability.request_context import RequestContextMiddleware
 from uuid import UUID
 
 COLLECTIONS = {UUID("00000000-0000-0000-0000-000000000001")}
@@ -14,6 +15,7 @@ app = FastAPI(
     docs_url="/api/docs" if settings.docs_enabled else None,
     redoc_url=None,
 )
+app.add_middleware(RequestContextMiddleware)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins,
