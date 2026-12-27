@@ -1,8 +1,0 @@
-api
-application
-core
-domain
-ingestion
-main
-retrieval
-security
