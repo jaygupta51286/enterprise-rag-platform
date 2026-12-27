@@ -16,6 +16,7 @@ class Settings(BaseSettings):
     qdrant_collection: str = "atlas_chunks"
     ollama_base_url: str = "http://localhost:11434"
     chat_model: str = "llama3.1:8b"
+    database_url: str = "sqlite:///./atlas.db"
     model_config = SettingsConfigDict(env_file=".env", extra="ignore", case_sensitive=False)
 
     @field_validator("cors_origins", mode="before")
