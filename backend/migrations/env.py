@@ -1,6 +1,6 @@
 from alembic import context
 from src.persistence.database import Base
-from src.persistence import models
+from src.persistence import models  # noqa: F401
 
 target_metadata = Base.metadata
 config = context.config
