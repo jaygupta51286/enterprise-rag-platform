@@ -6,12 +6,14 @@ from src.domain.models import CollectionRead, DocumentCreate, QueryRequest, Quer
 from src.security.dependencies import PrincipalDependency
 from src.security.policy import require_collection_access
 from src.ingestion.service import IngestionService
+from src.ingestion.worker import IngestionWorker
 from src.ingestion.models import IngestionJob
 from src.retrieval.service import RetrievalService
 
 router = APIRouter()
 rag = RagService()
 ingestion = IngestionService()
+worker = IngestionWorker(ingestion)
 retrieval = RetrievalService()
 ENGINEERING = UUID("00000000-0000-0000-0000-000000000001")
 
@@ -47,6 +49,15 @@ def ingestion_status(job_id: UUID, principal: PrincipalDependency):
     job = ingestion.get(job_id)
     require_collection_access(principal, rag.documents[job.document_id]["collection_id"])
     return job
+
+
+@router.post("/ingestion/{job_id}/process", response_model=IngestionJob)
+def process_ingestion(job_id: UUID, principal: PrincipalDependency):
+    job = ingestion.get(job_id)
+    require_collection_access(
+        principal, rag.documents[job.document_id]["collection_id"], write=True
+    )
+    return worker.process(job_id)
 
 
 @router.post("/search", response_model=QueryResponse)
