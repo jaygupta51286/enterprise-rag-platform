@@ -1,5 +1,11 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic import field_validator
 class Settings(BaseSettings):
-    app_name: str = "Atlas Enterprise RAG"; version: str = "1.0.0"; environment: str = "development"
-    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+    app_name: str = "Atlas Enterprise RAG"; version: str = "1.0.0"; environment: str = "development"; api_prefix: str = "/api/v1"
+    cors_origins: list[str] = ["http://localhost:5173"]; docs_enabled: bool = True
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore", case_sensitive=False)
+    @field_validator("cors_origins", mode="before")
+    @classmethod
+    def parse_origins(cls, value):
+        return [x.strip() for x in value.split(",")] if isinstance(value, str) else value
 settings = Settings()
