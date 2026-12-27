@@ -49,7 +49,7 @@ The current retrieval implementation is intentionally an adapter seam for Phase 
 ## Phase roadmap
 
 1. **Foundation** — security defaults, code quality, CI, health checks and reliable local startup. *(complete)*
-2. **Identity** — Keycloak OIDC, tenants, RBAC, audit events and document ACLs.
+2. **Identity** — Keycloak OIDC, tenants, RBAC, audit events and document ACLs. *(in progress)*
 3. **Ingestion** — MinIO uploads, Celery workers, parsers, OCR, retries and document versions.
 4. **Retrieval** — Qdrant embeddings, semantic chunking, hybrid search and reranking.
 5. **Answering** — LangGraph orchestration, citations, guardrails and streaming responses.
