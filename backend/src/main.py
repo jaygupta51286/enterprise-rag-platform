@@ -5,6 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from src.api.v1.router import router
 from src.core.config import settings
 from src.observability.request_context import RequestContextMiddleware
+from src.observability.metrics import metrics_response
 from uuid import UUID
 
 COLLECTIONS = {UUID("00000000-0000-0000-0000-000000000001")}
@@ -34,6 +35,11 @@ def liveness():
 @app.get("/health", tags=["system"])
 def health_compat():
     return liveness()
+
+
+@app.get("/metrics", include_in_schema=False)
+def metrics():
+    return metrics_response()
 
 
 @app.get("/health/ready", tags=["system"])
