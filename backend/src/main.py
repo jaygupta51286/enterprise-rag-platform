@@ -11,5 +11,8 @@ app.include_router(router, prefix=settings.api_prefix)
 @app.get("/health/live", tags=["system"])
 def liveness(): return {"status": "ok", "service": settings.app_name, "version": settings.version}
 
+@app.get("/health", tags=["system"])
+def health_compat(): return liveness()
+
 @app.get("/health/ready", tags=["system"])
 def readiness(): return {"status": "ok", "checks": {"api": "ok"}}

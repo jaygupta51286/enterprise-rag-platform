@@ -23,3 +23,7 @@ def ingestion_status(job_id:UUID,principal: PrincipalDependency):
 @router.post('/search',response_model=QueryResponse)
 def search(payload:QueryRequest,principal: PrincipalDependency):
     require_scope(payload.collection_ids,set(principal.collection_ids));return rag.answer(payload,set(principal.collection_ids))
+
+@router.post('/query',response_model=QueryResponse,include_in_schema=False)
+def query_compat(payload:QueryRequest,principal: PrincipalDependency):
+    return search(payload,principal)
