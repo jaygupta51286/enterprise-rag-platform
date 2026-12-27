@@ -1,9 +1,11 @@
-from fastapi import FastAPI, Header, HTTPException
+from fastapi import FastAPI
+from src.api.v1.router import router
 from pydantic import BaseModel, Field
 from typing import Literal
 from uuid import UUID, uuid4
 
-app = FastAPI(title="Enterprise RAG API", version="0.1.0")
+app = FastAPI(title="Atlas Enterprise RAG", version="1.0.0", docs_url="/api/docs", openapi_url="/api/openapi.json")
+app.include_router(router, prefix="/api/v1")
 
 class Collection(BaseModel):
     id: UUID
